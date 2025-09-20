@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enviar Comprovativo – Aulas & Soluções</title>
+  <meta name="description" content="Envie o comprovativo de transferência para liberar o acesso ao Curso Completo de Importação.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <img class="logo" src="img/logo.png" alt="Aulas & Soluções">
+        <span>Aulas & Soluções</span>
+      </div>
+      <div class="links">
+        <a href="index.html">Início</a>
+        <a href="cursos.html">Curso</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="satisfacao.html">Satisfação</a>
+        <a href="login.html">Entrar</a>
+        <a href="signup.html" class="btn" style="margin-left:8px">Criar conta</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Enviar comprovativo</h1>
+    <p class="lead">Use este formulário para enviar a confirmação da transferência (200 MZN). Assim podemos validar e liberar teu acesso.</p>
+
+    <div class="card">
+      <!-- Troque o action abaixo pelo seu endpoint do Formspree -->
+      <form id="proofForm" action="https://formspree.io/f/mldwyoan"method="POST" 
+        <label>Nome completo
+          <input name="nome" required placeholder="Seu nome completo">
+        </label>
+        <label>Email (o mesmo usado no cadastro)
+          <input name="email" type="email" required placeholder="seu@email.com">
+        </label>
+        <label>Número usado na transferência (ex.: 84xxxxxxx)
+          <input name="numero_transferencia" required placeholder="+25884... ou +25887...">
+        </label>
+        <label>Data da transferência
+          <input name="data" type="date" required>
+        </label>
+        <label>Mensagem de confirmação
+          <textarea name="mensagem" placeholder="Ex.: Fiz a transferência no dia 18/09 via M-Pesa, valor 200 MZN." required></textarea>
+        </label>
+        <input type="hidden" name="curso" value="Curso Completo de Importação (200 MZN)">
+        <button class="btn" type="submit">Enviar confirmação</button>
+        <p style="opacity:.8;margin:8px 0 0">Você também pode enviar pelo WhatsApp, se preferir.</p>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>O que acontece depois?</h3>
+      <ol>
+        <li>Recebemos a confirmação no email.</li>
+        <li>Validamos os dados.</li>
+        <li>Teu acesso é liberado no painel do aluno.</li>
+      </ol>
+      <p><em>Dica:</em> entra no <a href="dashboard.html">painel</a> para acompanhar o status.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="social">
+        <strong>Siga-nos:</strong>
+        <a href="https://wa.me/258843609129" target="_blank">WhatsApp</a> ·
+        <a href="https://instagram.com/aulasesolucoes_mz" target="_blank">Instagram</a> ·
+        <a href="https://facebook.com/AulasESolucoesMZ" target="_blank">Facebook</a> ·
+        <a href="mailto:contato@aulasesolucoes.co.mz">Email</a>
+      </div>
+      <p>© <span data-year></span> Aulas & Soluções. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Marcar status "pendente" localmente para o email informado (ajuda o aluno a acompanhar no painel)
+    document.getElementById('proofForm').addEventListener('submit', function(){
+      try{
+        const email = (new FormData(this)).get('email')?.toLowerCase().trim();
+        if(email){
+          const statuses = JSON.parse(localStorage.getItem('proof_status') || '{}');
+          statuses[email] = 'pending';
+          localStorage.setItem('proof_status', JSON.stringify(statuses));
+        }
+      }catch(e){}
+    });
+  </script>
+</body>
+</html>

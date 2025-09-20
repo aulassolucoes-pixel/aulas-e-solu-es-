@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do aluno – Aulas & Soluções</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <img class="logo" src="img/logo.png" alt="Aulas & Soluções">
+        <span>Aulas & Soluções</span>
+      </div>
+      <div class="links">
+        <a href="index.html">Início</a>
+        <a href="cursos.html">Curso</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="satisfacao.html">Satisfação</a>
+        <a href="login.html">Entrar</a>
+        <a href="signup.html" class="btn" style="margin-left:8px">Criar conta</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Olá, <span id="studentName">Aluno</span> 👋</h1>
+    <p class="lead">Acesso referente ao <strong>Curso Completo de Importação</strong> (200 MZN).</p>
+
+    <div class="grid cards-3" style="margin-top:16px">
+      <div class="card">
+        <h3>Minha inscrição</h3>
+        <p>Status: <strong id="statusText">—</strong></p>
+        <ul id="myCourses"><li>Sem registro ainda.</li></ul>
+        <p style="opacity:.8">Se já enviou o comprovativo, aguarde validação. Você pode reenviar <a href="comprovativo.html">aqui</a>.</p>
+        <details style="margin-top:8px">
+          <summary>Admin (aprovar manualmente)</summary>
+          <button class="btn" onclick="approveAccess()">Aprovar acesso (demo)</button>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3>Conteúdos do curso</h3>
+        <ul>
+          <li>Operação em plataformas: Alibaba, Shein, AliExpress, Temu</li>
+          <li>Pagamentos Internacionais: PayPal, Google Pay, Apple Pay</li>
+          <li>Logística essencial: frete, CBM, taxas, recebimento</li>
+          <li>Boas práticas: segurança, negociação, margem</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Suporte</h3>
+        <p><a class="btn" href="https://wa.me/258843609129" target="_blank">Falar no WhatsApp</a></p>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <div class="social">
+        <strong>Siga-nos:</strong>
+        <a href="https://wa.me/258843609129" target="_blank">WhatsApp</a> ·
+        <a href="https://instagram.com/aulasesolucoes_mz" target="_blank">Instagram</a> ·
+        <a href="https://facebook.com/AulasESolucoesMZ" target="_blank">Facebook</a> ·
+        <a href="mailto:contato@aulasesolucoes.co.mz">Email</a>
+      </div>
+      <p>© <span data-year></span> Aulas & Soluções. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="whats-float" href="https://wa.me/258843609129" target="_blank">WhatsApp</a>
+  <script src="js/script.js"></script>
+  <script>
+    const session = JSON.parse(localStorage.getItem('session') || 'null');
+    if(!session){ window.location.href = 'login.html'; }
+    document.getElementById('studentName').textContent = session?.name || 'Aluno';
+
+    function renderStatus(){
+      const statuses = JSON.parse(localStorage.getItem('proof_status') || '{}');
+      const access   = JSON.parse(localStorage.getItem('access_course') || '{}');
+      const pending  = statuses[session.email] === 'pending';
+      const approved = access[session.email] === true;
+      const el = document.getElementById('statusText');
+      if(approved){ el.textContent = 'Aprovado'; }
+      else if(pending){ el.textContent = 'Pendente'; }
+      else { el.textContent = 'Sem envio'; }
+    }
+    function renderAccess(){
+      const access = JSON.parse(localStorage.getItem('access_course') || '{}');
+      const list = document.getElementById('myCourses');
+      const has = access[session.email] === true;
+      list.innerHTML = has ? '<li>Curso Completo de Importação — Acesso ativo</li>' : '<li>Sem registro ainda.</li>';
+    }
+    function approveAccess(){
+      const access = JSON.parse(localStorage.getItem('access_course') || '{}');
+      const statuses = JSON.parse(localStorage.getItem('proof_status') || '{}');
+      access[session.email] = true;
+      delete statuses[session.email];
+      localStorage.setItem('access_course', JSON.stringify(access));
+      localStorage.setItem('proof_status', JSON.stringify(statuses));
+      renderStatus(); renderAccess();
+      alert('Acesso aprovado (demo).');
+    }
+    renderStatus(); renderAccess();
+  </script>
+</body>
+</html>

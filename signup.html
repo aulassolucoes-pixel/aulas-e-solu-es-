@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta – Aulas & Soluções</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <img class="logo" src="img/logo.png" alt="Aulas & Soluções"><span>Aulas & Soluções</span>
+      </div>
+      <div class="links">
+        <a href="index.html">Início</a>
+        <a href="cursos.html">Curso</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="satisfacao.html">Satisfação</a>
+        <a href="login.html">Entrar</a>
+        <a href="signup.html" class="btn" style="margin-left:8px">Criar conta</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Criar conta</h1>
+    <div class="card">
+      <form id="signupForm">
+        <label>Nome completo
+          <input name="name" required placeholder="Seu nome">
+        </label>
+        <label>Email
+          <input name="email" type="email" required placeholder="seu@email.com">
+        </label>
+        <label>Senha
+          <input name="password" type="password" required placeholder="Crie uma senha">
+        </label>
+        <button class="btn" type="submit">Criar conta</button>
+        <p style="opacity:.8;margin-top:8px">Já tem conta? <a href="login.html">Entrar</a></p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(this);
+      const name = fd.get('name').trim();
+      const email = fd.get('email').toLowerCase().trim();
+      const password = fd.get('password');
+      const users = JSON.parse(localStorage.getItem('users') || '{}');
+      if(users[email]){
+        alert('Este email já está cadastrado. Faça login.');
+        window.location.href = 'login.html';
+        return;
+      }
+      users[email] = { name, password };
+      localStorage.setItem('users', JSON.stringify(users));
+      localStorage.setItem('session', JSON.stringify({ email, name }));
+      alert('Conta criada com sucesso!');
+      window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

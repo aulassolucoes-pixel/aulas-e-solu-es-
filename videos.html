@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vídeos do Curso – Aulas & Soluções</title>
+  <meta name="description" content="Aulas em vídeo do Curso Completo de Importação. Acesso exclusivo para alunos aprovados.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32">
+  <style>
+    .video-grid { display:grid; gap:18px; grid-template-columns:repeat(3,1fr); }
+    .video-card { border:1px solid #eee; border-radius:14px; padding:12px; background:#fff; box-shadow:0 6px 24px rgba(0,0,0,.04); }
+    .ratio { position:relative; width:100%; padding-top:56.25%; border-radius:10px; overflow:hidden; background:#000; }
+    .ratio iframe, .ratio video { position:absolute; top:0; left:0; width:100%; height:100%; }
+    @media (max-width:900px){ .video-grid{ grid-template-columns:1fr 1fr } }
+    @media (max-width:640px){ .video-grid{ grid-template-columns:1fr } }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container wrap">
+      <div class="brand">
+        <img class="logo" src="img/logo.png" alt="Aulas & Soluções">
+        <span>Aulas & Soluções</span>
+      </div>
+      <div class="links">
+        <a href="index.html">Início</a>
+        <a href="cursos.html">Curso</a>
+        <a href="videos.html">Vídeos</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html">Contato</a>
+        <a href="satisfacao.html">Satisfação</a>
+        <a href="login.html">Entrar</a>
+        <a href="signup.html" class="btn" style="margin-left:8px">Criar conta</a></div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Vídeos do Curso</h1>
+    <p class="lead">Acesso exclusivo para alunos com pagamento <strong>aprovado</strong>.</p>
+
+    <div id="locked" class="card" style="display:none">
+      <h3>Acesso pendente</h3>
+      <p>Para assistir aos vídeos, finalize o pagamento e envie o comprovativo.</p>
+      <p>
+        <a class="btn" href="contato.html">Fazer pagamento</a>
+        <a class="btn btn-outline" href="comprovativo.html" style="margin-left:8px">Enviar comprovativo</a>
+      </p>
+      <p style="opacity:.8;margin-top:6px">Se já enviou, aguarde validação. Assim que for aprovado, o acesso é liberado.</p>
+    </div>
+
+    <section id="content" style="display:none">
+      <div class="video-grid">
+        <div class="video-card">
+          <h3>Introdução & visão geral</h3>
+          <div class="ratio">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Introdução"
+              frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <p style="margin-top:8px;opacity:.85">O que você vai aprender no Curso Completo de Importação e como usar as aulas.</p>
+        </div>
+        <div class="video-card">
+          <h3>Operar no Alibaba com segurança</h3>
+          <div class="ratio">
+            <video controls preload="metadata" src="videos/alibaba-introducao.mp4"></video>
+          </div>
+          <p style="margin-top:8px;opacity:.85">Pesquisa de fornecedores, avaliação de risco e mensagem inicial.</p>
+        </div>
+        <div class="video-card">
+          <h3>Pagamentos internacionais na prática</h3>
+          <div class="ratio">
+            <iframe src="https://drive.google.com/file/d/FILE_ID/preview" allow="autoplay"></iframe>
+          </div>
+          <p style="margin-top:8px;opacity:.85">PayPal, Google Pay e Apple Pay: boas práticas e segurança.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <div class="social">
+        <strong>Siga-nos:</strong>
+        <a href="https://wa.me/258843609129" target="_blank">WhatsApp</a> ·
+        <a href="https://instagram.com/aulasesolucoes_mz" target="_blank">Instagram</a> ·
+        <a href="https://facebook.com/AulasESolucoesMZ" target="_blank">Facebook</a> ·
+        <a href="mailto:contato@aulasesolucoes.co.mz">Email</a>
+      </div>
+      <p>© <span data-year></span> Aulas & Soluções. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="whats-float" href="https://wa.me/258843609129" target="_blank">WhatsApp</a>
+  <script src="js/script.js"></script>
+  <script>
+    const session = JSON.parse(localStorage.getItem('session') || 'null');
+    if(!session){ window.location.href = 'login.html'; }
+    const access = JSON.parse(localStorage.getItem('access_course') || '{}');
+    const isApproved = access[session.email] === true;
+    document.getElementById('content').style.display = isApproved ? 'block' : 'none';
+    document.getElementById('locked').style.display  = isApproved ? 'none'  : 'block';
+  </script>
+</body>
+</html>
